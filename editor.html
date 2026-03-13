@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editor – 1CSD Digital Scrapbook</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ========== Navigation ========== -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="logo">📖 <span>1CSD</span> Digital Scrapbook</div>
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="editor.html" class="active">Editor</a></li>
+      <li><a href="timeline.html">Timeline</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <h2 class="section-title">Scrapbook Editor</h2>
+
+    <div class="editor-layout">
+      <!-- ===== Sidebar ===== -->
+      <aside class="editor-sidebar">
+        <!-- Entry fields -->
+        <h3>📝 Entry Details</h3>
+        <div class="field-group">
+          <label for="entry-title">Title</label>
+          <input type="text" id="entry-title" placeholder="My favorite memory…">
+        </div>
+        <div class="field-group">
+          <label for="entry-date">Date</label>
+          <input type="date" id="entry-date">
+        </div>
+        <div class="field-group">
+          <label for="entry-desc">Description</label>
+          <textarea id="entry-desc" rows="3" placeholder="Write something…"></textarea>
+        </div>
+
+        <!-- Photo upload -->
+        <h3>📷 Photos</h3>
+        <div class="field-group">
+          <label for="photo-upload">Upload photos</label>
+          <input type="file" id="photo-upload" accept="image/*" multiple>
+        </div>
+
+        <!-- Stickers -->
+        <h3>🎨 Stickers</h3>
+        <div class="sticker-palette" id="sticker-palette">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Decorations -->
+        <h3>✨ Decorations</h3>
+        <div class="deco-buttons">
+          <button class="deco-btn" data-deco="tape" title="Add tape strip">🩹 Tape</button>
+          <button class="deco-btn" data-deco="frame" title="Add photo frame">🖼️ Frame</button>
+          <button class="deco-btn" data-deco="doodle" title="Add doodle">✏️ Doodle</button>
+          <button class="deco-btn" data-deco="text" title="Add text note">💬 Text</button>
+        </div>
+
+        <!-- Actions -->
+        <div style="margin-top:1rem;display:flex;flex-wrap:wrap;gap:0.5rem;">
+          <button class="btn btn-small" id="btn-save">💾 Save Entry</button>
+          <button class="btn btn-small btn-secondary" id="btn-new">➕ New Entry</button>
+        </div>
+      </aside>
+
+      <!-- ===== Canvas ===== -->
+      <div class="canvas-wrapper" id="editor-canvas">
+        <!-- Canvas elements injected here by JS -->
+      </div>
+    </div>
+
+    <!-- Element controls (shown when element selected) -->
+    <div class="element-controls" id="element-controls">
+      <button id="ctrl-forward" title="Bring forward">⬆️ Forward</button>
+      <button id="ctrl-backward" title="Send backward">⬇️ Backward</button>
+      <button id="ctrl-delete" class="delete-btn" title="Delete element">🗑️ Delete</button>
+    </div>
+
+    <!-- Autosave indicator -->
+    <div class="save-status" id="save-status">💾 Saved</div>
+
+    <!-- Storage size warning -->
+    <div class="size-warning" id="size-warning">
+      ⚠️ Storage is getting full. Consider removing some images to free space.
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>1CSD Digital Scrapbook &copy; University of Santo Tomas</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initNav('editor.html');
+      initEditor();
+    });
+  </script>
+</body>
+</html>

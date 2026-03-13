@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery – 1CSD Digital Scrapbook</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ========== Navigation ========== -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="logo">📖 <span>1CSD</span> Digital Scrapbook</div>
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="editor.html">Editor</a></li>
+      <li><a href="timeline.html">Timeline</a></li>
+      <li><a href="gallery.html" class="active">Gallery</a></li>
+    </ul>
+  </nav>
+
+  <main class="container anim-flip">
+    <h2 class="section-title">🖼️ Photo Gallery</h2>
+
+    <div class="gallery-grid" id="gallery-grid">
+      <!-- JS injects polaroid items here -->
+    </div>
+
+    <div id="gallery-empty" class="empty-state" style="display:none;">
+      <div class="empty-icon">🖼️</div>
+      <p>No photos yet — add some in the Editor!</p>
+      <a href="editor.html" class="btn btn-secondary">Open Editor</a>
+    </div>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox-overlay" id="lightbox" role="dialog" aria-label="Image lightbox">
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightbox-close" aria-label="Close lightbox">&times;</button>
+      <img id="lightbox-img" src="" alt="Full size photo">
+      <div class="lb-title" id="lightbox-title"></div>
+      <div class="lb-date" id="lightbox-date"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>1CSD Digital Scrapbook &copy; University of Santo Tomas</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initNav('gallery.html');
+      renderGallery();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1CSD Digital Scrapbook – University of Santo Tomas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ========== Navigation ========== -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="logo">📖 <span>1CSD</span> Digital Scrapbook</div>
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="editor.html">Editor</a></li>
+      <li><a href="timeline.html">Timeline</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+    </ul>
+  </nav>
+
+  <main class="container anim-flip">
+    <!-- ========== Hero / Welcome ========== -->
+    <section class="hero">
+      <h1>1CSD Digital Scrapbook – University of Santo Tomas</h1>
+      <p>Collect and cherish every moment from Block 1CSD. Paste photos, add stickers, and relive our shared memories 📸✨</p>
+      <a href="editor.html" class="btn">✏️ Create New Memory</a>
+    </section>
+
+    <!-- ========== Our Block Memories ========== -->
+    <h2 class="section-title">Our Block Memories</h2>
+
+    <div id="latest-entries" class="cards-grid">
+      <!-- JS injects the latest 3 entries here -->
+    </div>
+
+    <!-- Empty state (shown when no entries exist) -->
+    <div id="home-empty" class="empty-state" style="display:none;">
+      <div class="empty-icon">📒</div>
+      <p>No memories yet — start your first scrapbook page!</p>
+      <a href="editor.html" class="btn btn-secondary">Create New Memory</a>
+    </div>
+  </main>
+
+  <!-- ========== Footer ========== -->
+  <footer class="site-footer">
+    <p>1CSD Digital Scrapbook &copy; University of Santo Tomas</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initNav('index.html');
+      renderHomeLatest();
+    });
+  </script>
+</body>
+</html>

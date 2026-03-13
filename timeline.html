@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Timeline – 1CSD Digital Scrapbook</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ========== Navigation ========== -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="logo">📖 <span>1CSD</span> Digital Scrapbook</div>
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="editor.html">Editor</a></li>
+      <li><a href="timeline.html" class="active">Timeline</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+    </ul>
+  </nav>
+
+  <main class="container anim-flip">
+    <h2 class="section-title">📅 Timeline (Newest First)</h2>
+
+    <div class="timeline-container" id="timeline-list">
+      <!-- JS injects timeline entries here -->
+    </div>
+
+    <div id="timeline-empty" class="empty-state" style="display:none;">
+      <div class="empty-icon">📅</div>
+      <p>No entries yet — create your first memory!</p>
+      <a href="editor.html" class="btn btn-secondary">Create New Memory</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>1CSD Digital Scrapbook &copy; University of Santo Tomas</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initNav('timeline.html');
+      renderTimeline();
+    });
+  </script>
+</body>
+</html>
