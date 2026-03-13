@@ -57,9 +57,11 @@ var STICKERS = [
   { name: 'Camera',    src: 'assets/stickers/camera.svg' }
 ];
 
-/* Generate a simple unique ID */
+/* Generate a simple unique ID (timestamp + counter + random for collision safety) */
+var _uidCounter = 0;
 function uid() {
-  return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 9);
+  _uidCounter++;
+  return Date.now().toString(36) + '-' + _uidCounter.toString(36) + '-' + Math.random().toString(36).slice(2, 9);
 }
 
 /* ---------- LocalStorage helpers ---------- */
@@ -76,7 +78,7 @@ function saveEntries(entries) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
     checkStorageSize();
   } catch (e) {
-    if (e.name === 'QuotaExceededError' || e.code === 22) {
+    if (e.name === 'QuotaExceededError' || e.name === 'NS_ERROR_DOM_QUOTA_REACHED' || e.code === 22) {
       showSizeWarning();
     }
   }
@@ -439,6 +441,8 @@ function addCanvasElementDOM(elData) {
       var span = document.createElement('div');
       span.className = 'text-content';
       span.contentEditable = true;
+      span.setAttribute('role', 'textbox');
+      span.setAttribute('aria-label', 'Editable text note');
       span.textContent = elData.text || 'Click to edit';
       span.addEventListener('input', function () {
         elData.text = span.textContent;
